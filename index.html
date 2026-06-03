@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>101 Okey Kahvehane - Gelişmiş Önizleme</title>
+  <style>
+    :root{
+      --felt:#0f6b3f; --felt2:#084b2b; --gold:#e7b75f; --wood:#5b351c; --wood2:#2f190d;
+      --cream:#fff4d5; --ink:#21160d; --red:#db2b2b; --blue:#2367ff; --black:#222; --green:#1b9b54;
+      --tileW:48px; --tileH:68px;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--cream);min-height:100vh;overflow-x:hidden;background:radial-gradient(circle at 50% -20%,#6a431f 0,#2a160b 48%,#120905 100%)}
+    body:before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;opacity:.35;pointer-events:none}
+    header{padding:18px 18px 8px;text-align:center;position:relative} h1{margin:0;font-size:clamp(25px,4.5vw,52px);letter-spacing:.5px;text-shadow:0 6px 18px #000;color:#ffd979} .subtitle{opacity:.9;margin-top:5px}
+    .topbar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px auto;max-width:1100px}.pill{border:1px solid rgba(255,217,121,.38);background:rgba(0,0,0,.28);border-radius:999px;padding:8px 13px;box-shadow:inset 0 1px rgba(255,255,255,.12)}
+    .scene{max-width:1280px;margin:0 auto 24px;padding:12px;display:grid;grid-template-columns:310px 1fr 330px;gap:14px;align-items:start}.panel{background:linear-gradient(180deg,rgba(33,20,10,.88),rgba(14,8,5,.92));border:1px solid rgba(255,217,121,.22);border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.45),inset 0 1px rgba(255,255,255,.08);padding:14px}.panel h2{margin:0 0 10px;color:#ffd979;font-size:18px}.panel small{opacity:.8}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}button{border:0;border-radius:14px;padding:11px 12px;background:linear-gradient(#ffd978,#ba7628);font-weight:800;color:#2a160b;cursor:pointer;box-shadow:0 6px 0 #6f3e14,0 12px 18px rgba(0,0,0,.35)}button:active{transform:translateY(3px);box-shadow:0 3px 0 #6f3e14}button.secondary{background:linear-gradient(#f5ead1,#a88c62)}button.dark{background:linear-gradient(#3e2a1a,#1b0e08);color:#ffd979;border:1px solid #75522b;box-shadow:0 5px 0 #0a0503}
+    input{width:100%;border-radius:13px;border:1px solid rgba(255,217,121,.35);background:#120905;color:#fff;padding:12px;margin:6px 0 10px;font-size:16px}.room{display:grid;grid-template-columns:1fr 1fr;gap:8px}.roomcode{text-align:center;font-size:31px;font-weight:900;letter-spacing:5px;color:#ffd979;background:#120905;border-radius:17px;padding:13px;border:1px dashed #ffd979;margin:8px 0}.table-wrap{position:relative;padding:20px;background:radial-gradient(ellipse at center,var(--felt) 0,var(--felt2) 62%,#042b19 100%);border-radius:42px;min-height:710px;border:18px solid transparent;border-image:linear-gradient(45deg,#2b1508,#7b4b24,#2b1508) 1;box-shadow:0 28px 55px rgba(0,0,0,.58),inset 0 0 70px rgba(0,0,0,.38)}
+    .table-wrap:before{content:"";position:absolute;inset:14px;border:2px solid rgba(255,217,121,.25);border-radius:26px;pointer-events:none}.lamp{position:absolute;left:50%;top:-12px;transform:translateX(-50%);width:220px;height:95px;background:radial-gradient(ellipse at center,rgba(255,224,129,.42),rgba(255,224,129,.1) 55%,transparent 72%);filter:blur(3px);pointer-events:none}.player{position:absolute;text-align:center}.p-top{top:28px;left:50%;transform:translateX(-50%)}.p-left{left:18px;top:260px}.p-right{right:18px;top:260px}.avatar{width:62px;height:62px;border-radius:50%;background:linear-gradient(#ffe0a3,#8f4e21);margin:auto;border:3px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:30px;box-shadow:0 8px 18px #000}.name{font-weight:800;margin-top:5px}.score{font-size:13px;opacity:.85}.center{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:grid;grid-template-columns:130px 130px;gap:26px;align-items:center}.stack,.discard{height:96px;border-radius:16px;display:grid;place-items:center;border:2px solid rgba(255,217,121,.35);background:rgba(0,0,0,.25);box-shadow:inset 0 0 20px rgba(0,0,0,.45)}.stack:before{content:"🀫";font-size:56px}.discard .tile{transform:rotate(-8deg)}.label{text-align:center;font-size:13px;opacity:.85;margin-top:6px}.rack-area{position:absolute;left:20px;right:20px;bottom:22px}.rack-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 10px}.rack{min-height:168px;background:linear-gradient(180deg,#b16a2e,#5d3014);border-radius:20px;padding:14px;display:flex;align-content:flex-start;gap:7px;flex-wrap:wrap;box-shadow:inset 0 5px 16px rgba(0,0,0,.45),0 12px 20px rgba(0,0,0,.32)}
+    .tile{width:var(--tileW);height:var(--tileH);background:linear-gradient(145deg,#fff9e8,#e7d2a4);border-radius:9px;border:1px solid #b8a16c;box-shadow:0 5px 0 #a78d5b,0 9px 12px rgba(0,0,0,.35);display:flex;flex-direction:column;justify-content:center;align-items:center;font-weight:950;font-size:24px;position:relative;color:#111;user-select:none;cursor:pointer}.tile:before{content:"";position:absolute;inset:5px;border-radius:6px;border:1px solid rgba(113,75,35,.2)}.tile .num{line-height:1}.tile .dot{width:9px;height:9px;border-radius:50%;margin-top:5px}.red{color:var(--red)}.blue{color:var(--blue)}.black{color:var(--black)}.green{color:var(--green)}.red .dot{background:var(--red)}.blue .dot{background:var(--blue)}.black .dot{background:var(--black)}.green .dot{background:var(--green)}.joker{font-size:31px;color:#b46b00}.selected{outline:4px solid #ffe067;transform:translateY(-8px)}.ghost{opacity:.45}.analysis{display:grid;gap:10px}.meter{height:18px;border-radius:99px;background:#160d08;overflow:hidden;border:1px solid rgba(255,217,121,.25)}.bar{height:100%;width:0;background:linear-gradient(90deg,#d63c2d,#ffd65c,#35d06b);transition:.35s}.big{font-size:36px;font-weight:950;color:#ffd979}.stat{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.1)}.meld{background:rgba(255,255,255,.07);border:1px solid rgba(255,217,121,.18);border-radius:15px;padding:10px;margin:8px 0}.meld-title{font-weight:900;color:#ffd979;margin-bottom:6px}.mini-tiles{display:flex;gap:4px;flex-wrap:wrap}.mini{width:30px;height:42px;border-radius:6px;background:#fff3d4;color:#111;font-weight:900;display:grid;place-items:center;font-size:14px}.mini.red{color:var(--red)}.mini.blue{color:var(--blue)}.mini.black{color:var(--black)}.mini.green{color:var(--green)}.notice{background:rgba(255,217,121,.12);border-left:4px solid #ffd979;border-radius:12px;padding:10px;margin-top:10px;line-height:1.35}.coffee{position:absolute;right:20px;bottom:210px;font-size:54px;filter:drop-shadow(0 8px 10px #000)}.ashtray{position:absolute;left:50px;bottom:220px;font-size:46px;filter:drop-shadow(0 8px 10px #000)}.chat{height:155px;overflow:auto;background:#100805;border-radius:14px;padding:9px;border:1px solid rgba(255,217,121,.2);font-size:14px}.msg{margin:0 0 7px}.rules{font-size:13px;line-height:1.45;opacity:.9}.tag{display:inline-block;border-radius:999px;padding:4px 8px;background:rgba(255,217,121,.14);margin:2px;font-size:12px}
+    @media(max-width:1020px){.scene{grid-template-columns:1fr}.table-wrap{min-height:760px}.panel{order:2}.right-panel{order:3}.left-panel{order:1}.center{top:38%}.rack-area{bottom:18px}.p-left,.p-right{display:none}:root{--tileW:42px;--tileH:60px}.tile{font-size:21px}.coffee,.ashtray{display:none}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>☕ 101 Okey Kahvehane</h1>
+  <div class="subtitle">Gelişmiş önizleme: otomatik dizi/seri/çift analizi, 101 açma önerisi ve mobil uyumlu masa.</div>
+  <div class="topbar"><span class="pill">🎲 2 kişilik online tasarım</span><span class="pill">🧠 Akıllı el analizi</span><span class="pill">📱 Telefon uyumlu</span><span class="pill">🔥 Firebase'e hazır</span></div>
+</header>
+<main class="scene">
+  <aside class="panel left-panel">
+    <h2>Oda Paneli</h2>
+    <small>GitHub + Firebase sürümünde bu alan gerçek oda sistemine bağlanacak.</small>
+    <div class="roomcode" id="roomCode">KHV8</div>
+    <div class="room"><button onclick="newRoom()">Oda Kur</button><button class="secondary" onclick="joinRoom()">Katıl</button></div>
+    <input id="joinCode" placeholder="Oda kodu yaz" maxlength="6" />
+    <div class="actions"><button onclick="drawTile()">Taş Çek</button><button class="secondary" onclick="discardSelected()">Taş At</button><button class="dark" onclick="sortRack()">Diz</button><button class="dark" onclick="dealSample()">Yeni El</button></div>
+    <div class="notice" id="turnNotice">Sıra sende. Taş seçip atabilir veya analizden açma önerisine bakabilirsin.</div>
+    <h2 style="margin-top:16px">Sohbet</h2>
+    <div class="chat" id="chat"><p class="msg"><b>Garson:</b> Çaylar geldi, oyun başlasın.</p><p class="msg"><b>Sistem:</b> Demo oda kuruldu.</p></div>
+    <input id="chatInput" placeholder="Mesaj yaz" onkeydown="if(event.key==='Enter')sendChat()" />
+  </aside>
+  <section class="table-wrap">
+    <div class="lamp"></div>
+    <div class="player p-top"><div class="avatar">🧔</div><div class="name">Rakip</div><div class="score">14 taş • bekliyor</div></div>
+    <div class="player p-left"><div class="avatar">👴</div><div class="name">Seyirci</div><div class="score">“Perleri bozma!”</div></div>
+    <div class="player p-right"><div class="avatar">☕</div><div class="name">Ocakçı</div><div class="score">Çay hazır</div></div>
+    <div class="center"><div><div class="stack" onclick="drawTile()"></div><div class="label">Kapalı deste</div></div><div><div class="discard" id="discardPile"></div><div class="label">Atılan taş</div></div></div>
+    <div class="coffee">☕</div><div class="ashtray">🧿</div>
+    <div class="rack-area"><div class="rack-title"><b>Senin İskambelin</b><span id="rackCount">0 taş</span></div><div class="rack" id="rack"></div></div>
+  </section>
+  <aside class="panel right-panel">
+    <h2>Akıllı El Analizi</h2>
+    <div class="analysis">
+      <div><div class="stat"><span>En iyi açma toplamı</span><b id="bestTotal">0</b></div><div class="meter"><div class="bar" id="bar"></div></div></div>
+      <div class="stat"><span>Dizi/seri perleri</span><b id="runCount">0</b></div>
+      <div class="stat"><span>Set perleri</span><b id="setCount">0</b></div>
+      <div class="stat"><span>Çift sayısı</span><b id="pairCount">0</b></div>
+      <div class="stat"><span>Çift açma durumu</span><b id="pairOpen">Hayır</b></div>
+      <div class="notice" id="advice">El dağıtılıyor...</div>
+      <div id="melds"></div>
+    </div>
+    <h2 style="margin-top:16px">Kurallar / Geliştirici Özellikler</h2>
+    <div class="rules">
+      <span class="tag">101 açma kontrolü</span><span class="tag">Dizi algılama</span><span class="tag">Aynı sayı seti</span><span class="tag">Çift açma</span><span class="tag">Otomatik sıralama</span>
+      <p>Bu önizleme joker kullanmadan en temiz perleri hesaplar. Online sürümde sahte okey, gösterge, bitme ve puan defteri de eklenebilir.</p>
+    </div>
+  </aside>
+</main>
+<script>
+const colors=['red','blue','black','green']; const colorName={red:'Kırmızı',blue:'Mavi',black:'Siyah',green:'Yeşil'};let deck=[],rack=[],discard=[],selected=null;
+function makeDeck(){let a=[];for(let copy=0;copy<2;copy++)for(const c of colors)for(let n=1;n<=13;n++)a.push({c,n,id:crypto.randomUUID()});a.push({joker:true,n:0,c:'joker',id:crypto.randomUUID()},{joker:true,n:0,c:'joker',id:crypto.randomUUID()});return shuffle(a)}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function dealSample(){deck=makeDeck();rack=[];discard=[];selected=null;for(let i=0;i<21;i++)rack.push(deck.pop());render();log('Sistem','Yeni kahvehane eli dağıtıldı.')} 
+function tileHTML(t,mini=false){if(!t)return ''; if(t.joker)return `<div class="${mini?'mini':'tile'} joker">★</div>`;return `<div class="${mini?'mini':'tile'} ${t.c}" ${mini?'':`onclick="selectTile('${t.id}')"`}><span class="num">${t.n}</span>${mini?'':'<span class="dot"></span>'}</div>`}
+function render(){document.getElementById('rack').innerHTML=rack.map(t=>{let h=tileHTML(t);return h.replace('class="tile','class="tile '+(selected===t.id?'selected':'')).replace('class="tile  ','class="tile ')}).join('');document.getElementById('rackCount').textContent=rack.length+' taş';document.getElementById('discardPile').innerHTML=discard.length?tileHTML(discard[discard.length-1]):'<span style="opacity:.7">Boş</span>';analyze()}
+function selectTile(id){selected=selected===id?null:id;render()} function drawTile(){if(!deck.length)deck=makeDeck();rack.push(deck.pop());log('Sen','Kapalı desteden taş çekti.');render()} function discardSelected(){if(!selected){notice('Önce atmak istediğin taşı seç.');return}let i=rack.findIndex(t=>t.id===selected);discard.push(rack.splice(i,1)[0]);selected=null;log('Sen','Bir taş attı.');render()} function sortRack(){rack.sort((a,b)=>(a.joker?99:a.c.charCodeAt(0)*20+a.n)-(b.joker?99:b.c.charCodeAt(0)*20+b.n));render()} function newRoom(){let code=Math.random().toString(36).slice(2,6).toUpperCase();document.getElementById('roomCode').textContent=code;log('Sistem','Yeni oda kodu: '+code)} function joinRoom(){let c=document.getElementById('joinCode').value.trim().toUpperCase();notice(c?c+' odasına katılma ekranı hazır. Firebase bağlanınca gerçek çalışacak.':'Oda kodu yazmalısın.')} function notice(t){document.getElementById('turnNotice').textContent=t} function sendChat(){let v=document.getElementById('chatInput').value.trim();if(!v)return;log('Sen',v);document.getElementById('chatInput').value=''} function log(w,m){let el=document.getElementById('chat');el.innerHTML+=`<p class="msg"><b>${w}:</b> ${m}</p>`;el.scrollTop=el.scrollHeight}
+function findRuns(tiles){let res=[];for(const c of colors){let nums=[...new Set(tiles.filter(t=>!t.joker&&t.c===c).map(t=>t.n))].sort((a,b)=>a-b);let cur=[];for(let i=0;i<nums.length;i++){if(!cur.length||nums[i]===cur[cur.length-1]+1)cur.push(nums[i]);else{if(cur.length>=3)res.push(cur.map(n=>tiles.find(t=>t.c===c&&t.n===n)));cur=[nums[i]]}}if(cur.length>=3)res.push(cur.map(n=>tiles.find(t=>t.c===c&&t.n===n)))}return res.sort((a,b)=>sum(b)-sum(a))}
+function findSets(tiles){let res=[];for(let n=1;n<=13;n++){let group=colors.map(c=>tiles.find(t=>!t.joker&&t.c===c&&t.n===n)).filter(Boolean);if(group.length>=3)res.push(group)}return res.sort((a,b)=>sum(b)-sum(a))}
+function findPairs(tiles){let res=[];let used=new Set();for(let i=0;i<tiles.length;i++)for(let j=i+1;j<tiles.length;j++){let a=tiles[i],b=tiles[j];if(!a.joker&&!b.joker&&a.c===b.c&&a.n===b.n&&!used.has(a.id)&&!used.has(b.id)){res.push([a,b]);used.add(a.id);used.add(b.id);break}}return res}
+function sum(m){return m.reduce((s,t)=>s+(t.joker?0:t.n),0)}
+function greedyBest(){let remaining=[...rack],melds=[];let all=[...findRuns(remaining).map(m=>({type:'Dizi',m,score:sum(m)})),...findSets(remaining).map(m=>({type:'Set',m,score:sum(m)}))].sort((a,b)=>b.score-a.score);for(const cand of all){if(cand.m.every(t=>remaining.some(x=>x.id===t.id))){melds.push(cand);remaining=remaining.filter(t=>!cand.m.some(x=>x.id===t.id))}}return melds}
+function analyze(){let melds=greedyBest(),total=melds.reduce((s,x)=>s+x.score,0),pairs=findPairs(rack),runs=findRuns(rack),sets=findSets(rack);document.getElementById('bestTotal').textContent=total;document.getElementById('bar').style.width=Math.min(100,total/101*100)+'%';document.getElementById('runCount').textContent=runs.length;document.getElementById('setCount').textContent=sets.length;document.getElementById('pairCount').textContent=pairs.length;document.getElementById('pairOpen').textContent=pairs.length>=5?'Evet':'Hayır';let advice= total>=101?'✅ 101 açabilirsin. En güçlü perleri sağda listeliyorum.':pairs.length>=5?'✅ Çift açmaya yakınsın/uygunsun. Çiftleri koru.':'🧐 Henüz 101 yok. Eksik taşlar için aynı renk ardışık veya aynı sayı farklı renk toplamaya çalış.';document.getElementById('advice').textContent=advice;let html='';melds.forEach((x,i)=>html+=`<div class="meld"><div class="meld-title">${i+1}. ${x.type} • ${x.score} puan</div><div class="mini-tiles">${x.m.map(t=>tileHTML(t,true)).join('')}</div></div>`);if(pairs.length)html+=`<div class="meld"><div class="meld-title">Çiftler • ${pairs.length} adet</div><div class="mini-tiles">${pairs.flat().map(t=>tileHTML(t,true)).join('')}</div></div>`;document.getElementById('melds').innerHTML=html||'<div class="notice">Henüz per bulunamadı.</div>'}
+dealSample();
+</script>
+</body>
+</html>
